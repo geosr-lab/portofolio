@@ -74,9 +74,11 @@ def halaman(jalur, judul, isi, deskripsi=""):
   <link rel="icon" href="{awalan}assets/ikon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="{awalan}assets/gaya.css">
   <script src="{awalan}assets/tema.js"></script>
+  <script src="{awalan}assets/menu-defsa.js" defer></script>
   <script src="{awalan}assets/portofolio.js" defer></script>{kunjungan}
 </head>
 <body>
+<menu-defsa aktif="karya"></menu-defsa>
 {pita}<header class="kepala">
   <div class="wadah kepala-isi">
     <a class="merek" href="{awalan}index.html">{e(P['nama'])}<span>portofolio</span></a>
