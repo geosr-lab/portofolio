@@ -85,7 +85,6 @@ def halaman(jalur, judul, isi, deskripsi=""):
     <nav aria-label="Menu utama">
       <a href="{awalan}karya/index.html"{aktif('karya')}>Karya</a>
       <a href="{awalan}cv/index.html"{aktif('cv')}>CV</a>
-      <a href="{e(P['geosr'])}">Alat GeoSR</a>
       <button class="tema-tombol" type="button" aria-label="Ganti tema (otomatis, terang, gelap)">Tema: <span>otomatis</span></button>
     </nav>
   </div>

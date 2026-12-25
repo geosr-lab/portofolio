@@ -282,3 +282,9 @@ dialog.lihat button { position: fixed; top: 12px; right: 16px; }
 .grafik details, .grafik .tabel-gulir { max-width: 100%; min-width: 0; overflow-x: auto; }
 .gulir-grafik { overflow-x: auto; max-width: 100%; }
 @media (max-width: 640px) { .grafik svg { min-width: 560px; } .gulir-grafik::after { content: "Geser ke samping untuk melihat seluruh grafik"; display: block; font-size: 12px; color: var(--teks-2); padding-top: 4px; } }
+
+/* sasaran sentuh di HP: paling kecil 44 px */
+@media (max-width: 760px) {
+  .merek, .kepala nav a, .tema-tombol, .tombol, .saring { min-height: 44px; display: inline-flex; align-items: center; }
+  .kepala nav a { padding: 0 6px; }
+}
