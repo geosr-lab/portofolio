@@ -1723,7 +1723,7 @@
       "id": "rs-batanghari",
       "status": "publik",
       "unggulan": true,
-      "sampul": "R-01.webp",
+      "sampul": "rs-senja.webp",
       "judul": "Rumah sakit 6 lantai di tanah lunak tepi sungai: dari bor tanah sampai RAB dan jadwal",
       "acara": "Studi kasus perencanaan terpadu (data simulasi)",
       "tahun": 2026,
@@ -1734,7 +1734,7 @@
         "Kajian dan tugas kuliah"
       ],
       "hasil_singkat": "RAB Rp 286,22 miliar, jadwal 98 minggu, 64 lembar DED, Laporan Akhir 52 halaman",
-      "peran": "Perencana tunggal; AI membantu menyusun draf yang saya telaah dan setujui (dicatat di repositori).",
+      "peran": "Perencana tunggal: analisis, desain, model BIM, gambar, RAB, dan jadwal.",
       "ringkas": "Merencanakan rumah sakit tipe C 150 tempat tidur di tepi Sungai Batanghari, di atas lempung lunak, gambut, dan pasir yang mudah likuifaksi: data tanah, struktur, pondasi, model BIM, gambar kerja, RKS, RAB, dan jadwal dalam satu alur openBIM.",
       "masalah": "Lahan tergenang banjir 50 tahunan, tanahnya lempung lunak dengan gambut sampai 3,7 m dan pasir yang mudah likuifaksi. Pagu owner disusun untuk 12.000 m², padahal program ruang butuh 19.328 m². Semua data bersifat simulasi dan memuat kesalahan yang harus ditemukan lebih dulu.",
       "langkah": [
@@ -1768,7 +1768,7 @@
           "nilai": "Jadwal CPM 98 minggu, mulai 3 Jan 2028"
         }
       ],
-      "catatan": "Data simulasi untuk portofolio, bukan proyek nyata dan tidak untuk konstruksi. Setiap angka bersumber SNI/pasal atau berlabel [Asumsi]/[Literatur] dan dicek silang dua cara (T-06 sampai T-127, termasuk yang gagal beserta penjelasannya). Temuan yang mengubah desain: banjir rencana penyedia 0,65 m terlalu rendah; lapisan Vs palsu di 46-47 m pada data gempa; shaft MEP owner jatuh tepat di kolom (ketahuan dari clash); audit akhir menemukan RKS masih memakai 319 tiang dan memperbaikinya ke 321.",
+      "catatan": "Data simulasi untuk portofolio, bukan proyek nyata dan tidak untuk konstruksi. Setiap angka bersumber SNI/pasal atau berlabel [Asumsi]/[Literatur] dan dicek silang dua cara (T-06 sampai T-127, termasuk yang gagal beserta penjelasannya). Temuan yang mengubah desain: banjir rencana penyedia 0,65 m terlalu rendah; lapisan Vs palsu di 46-47 m pada data gempa; shaft MEP owner jatuh tepat di kolom (ketahuan dari clash); audit akhir menemukan RKS masih memakai 319 tiang dan memperbaikinya ke 321. Sebagian draf disusun dengan bantuan AI, lalu saya telaah dan periksa silang.",
       "perangkat_lunak": [
         "BIMCraft",
         "CADCraft",
@@ -1778,6 +1778,10 @@
         "Python"
       ],
       "media": [
+        {
+          "berkas": "rs-senja.webp",
+          "keterangan": "Model BIM gabungan saat senja, dari BIM Studio."
+        },
         {
           "berkas": "R-01.webp",
           "keterangan": "Render eksterior dari arah Sungai Batanghari."
