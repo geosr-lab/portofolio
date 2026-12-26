@@ -8,6 +8,7 @@ Jalankan dari akar repo:  python tests/verifikasi_tata_letak.py  [folder lain, m
 """
 import functools
 import http.server
+import os
 import sys
 import threading
 from pathlib import Path
@@ -57,6 +58,9 @@ JS_CEK = r"""
 
 def main():
     halaman = sorted(p.relative_to(DOCS).as_posix() for p in DOCS.rglob("*.html"))
+    # BAGIAN=1/4 menguji seperempat halaman saja, supaya beberapa proses bisa berjalan bersamaan
+    i, n = (int(x) for x in os.environ.get("BAGIAN", "1/1").split("/"))
+    halaman = halaman[i - 1::n]
     pengendali = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(DOCS))
     http.server.SimpleHTTPRequestHandler.log_message = lambda *a: None
     server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), pengendali)
