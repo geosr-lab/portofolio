@@ -56,13 +56,21 @@ def label_privat(x):
     return ' <span class="lencana privat">privat</span>' if PRIVAT and (x.get("status") == "privat" or x.get("privat")) else ""
 
 
-def halaman(jalur, judul, isi, deskripsi=""):
+def halaman(jalur, judul, isi, deskripsi="", gambar="assets/pratinjau.jpg"):
     awalan = "../" * jalur.count("/")
     pita = ('<div class="pita-privat" role="note">Pratinjau privat: berisi karya yang belum boleh terbit. '
             'Jangan diunggah.</div>\n') if PRIVAT else ""
     kunjungan = "" if PRIVAT else (f'\n  <script src="{awalan}assets/kunjungan.js" data-goatcounter="geosr-lab" '
                                    'data-situs="geosr-lab.github.io" defer></script>')
     aktif = lambda s: ' aria-current="page"' if jalur.startswith(s) else ""
+    ringkas = e(deskripsi or P['ringkas'])
+    bagikan = "" if PRIVAT else f"""
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{e(judul)}">
+  <meta property="og:description" content="{ringkas}">
+  <meta property="og:url" content="{SITUS}{jalur.removesuffix("index.html")}">
+  <meta property="og:image" content="{SITUS}{gambar}">
+  <meta name="twitter:card" content="summary_large_image">"""
     teks = f"""<!doctype html>
 <html lang="id">
 <head>
@@ -70,7 +78,7 @@ def halaman(jalur, judul, isi, deskripsi=""):
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{e(judul)}</title>
   <meta name="description" content="{e(deskripsi or P['ringkas'])}">
-  {'<meta name="robots" content="noindex">' if PRIVAT else f'<link rel="canonical" href="{SITUS}{jalur.removesuffix("index.html")}">'}
+  {'<meta name="robots" content="noindex">' if PRIVAT else f'<link rel="canonical" href="{SITUS}{jalur.removesuffix("index.html")}">'}{bagikan}
   <link rel="icon" href="{awalan}assets/ikon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="{awalan}assets/gaya.css">
   <script src="{awalan}assets/tema.js"></script>
@@ -233,7 +241,8 @@ def halaman_karya(k):
 </dl>
 {chr(10).join(blok)}
 {antar(k)}"""
-    halaman(f"karya/{k['id']}/index.html", f"{k['judul']}: {P['nama']}", isi, k["ringkas"])
+    halaman(f"karya/{k['id']}/index.html", f"{k['judul']}: {P['nama']}", isi, k["ringkas"],
+            salin(k["id"], k["sampul"]) if k.get("sampul") else "assets/pratinjau.jpg")
 
 
 def cv():
